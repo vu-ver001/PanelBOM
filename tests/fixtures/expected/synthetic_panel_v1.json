@@ -1,0 +1,35 @@
+{
+  "fixture_version": 1,
+  "drawing": "synthetic_panel_v1.dxf",
+  "provenance": "Artificial data authored for PanelBOM; no company source files.",
+  "dxf_version": "AC1032",
+  "modelspace_counts": {"INSERT": 8, "TEXT": 4, "MTEXT": 1, "LWPOLYLINE": 3},
+  "attributes_per_insert": 6,
+  "occurrences": [
+    {"layer": "DEMO_PRIMARY_A", "position": [10, 60, 0], "attributes": {"TAG": "Q0", "DEVICE": "MCCB", "POLES": "3P", "RATING": "100A", "CODE": "DEMO-MCCB-100", "UNIT": "cái"}},
+    {"layer": "DEMO_PRIMARY_A", "position": [35, 60, 0], "attributes": {"TAG": "Q1", "DEVICE": "MCB", "POLES": "1P", "RATING": "16A", "CODE": "DEMO-MCB-16", "UNIT": "cái"}},
+    {"layer": "DEMO_PRIMARY_A", "position": [60, 60, 0], "attributes": {"TAG": "Q2", "DEVICE": "MCB", "POLES": "1P", "RATING": "16A", "CODE": "DEMO-MCB-16", "UNIT": "cái"}},
+    {"layer": "DEMO_PRIMARY_A", "position": [85, 60, 0], "attributes": {"TAG": "Q3", "DEVICE": "MCB", "POLES": "1P", "RATING": "", "CODE": "", "UNIT": "cái"}},
+    {"layer": "DEMO_PRIMARY_A", "position": [0, 20, 0], "attributes": {"TAG": "B0", "DEVICE": "MCCB", "POLES": "3P", "RATING": "50A", "CODE": "DEMO-MCCB-50", "UNIT": "cái"}},
+    {"layer": "DEMO_PRIMARY_A", "position": [-1, 20, 0], "attributes": {"TAG": "OUT", "DEVICE": "MCB", "POLES": "1P", "RATING": "16A", "CODE": "DEMO-MCB-16", "UNIT": "cái"}},
+    {"layer": "DEMO_PRIMARY_B", "position": [220, 60, 0], "attributes": {"TAG": "Q1", "DEVICE": "MCB", "POLES": "2P", "RATING": "20A", "CODE": "DEMO-MCB-20", "UNIT": "cái"}},
+    {"layer": "DEMO_COMPARISON_A", "position": [10, 160, 0], "attributes": {"TAG": "Q0", "DEVICE": "MCCB", "POLES": "3P", "RATING": "100A", "CODE": "DEMO-MCCB-100", "UNIT": "cái"}}
+  ],
+  "regions": [
+    {"id": "A", "role": "primary", "layer": "DEMO_PRIMARY_A", "bounds": [0, 0, 100, 80], "expected_tags": ["Q0", "Q1", "Q2", "Q3", "B0"]},
+    {"id": "B", "role": "primary", "layer": "DEMO_PRIMARY_B", "bounds": [200, 0, 300, 80], "expected_tags": ["Q1"]},
+    {"id": "A_COMPARISON", "role": "comparison", "layer": "DEMO_COMPARISON_A", "bounds": [0, 100, 100, 180], "expected_tags": ["Q0"]}
+  ],
+  "selection_rule": "Top-level INSERT anchor point, inclusive rectangle edges, matching region layer; XY world coordinates only.",
+  "manual_review_scenario": {
+    "region_id": "A",
+    "confirmed_tags": ["Q0", "Q1", "Q2", "B0"],
+    "pending_tags": ["Q3"],
+    "pending_reason": "Q3 has no RATING or CODE; no automatic confirmation.",
+    "expected_confirmed_quantities_by_code": {"DEMO-MCCB-100": 1, "DEMO-MCB-16": 2, "DEMO-MCCB-50": 1},
+    "final_export_allowed": false,
+    "note": "A hypothetical test scenario, not an approved electrical BOM. Comparison region contributes zero quantities."
+  },
+  "texts": ["TỦ MẪU A - MCCB MCB công tơ", "TỦ MẪU B", "BỐ TRÍ ĐỐI CHIẾU A", "kWh"],
+  "raw_mtext": "Ghi chú mẫu: công tơ chưa xác định\\P=SUM(1,2)"
+}

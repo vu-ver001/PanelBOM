@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "panelbom"
+version = "0.1.0.dev0"
+description = "Desktop assistant for reviewing CAD data and preparing electrical panel BOMs."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PySide6>=6.8,<7",
+    "ezdxf>=1.4.5,<2",
+    "openpyxl>=3.1.5,<4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<10",
+    "ruff>=0.9,<1",
+    "pyinstaller>=6.11,<7",
+]
+
+[project.gui-scripts]
+panelbom = "panelbom.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["panelbom*"]
+
+[tool.setuptools.package-data]
+panelbom = ["ui/resources/*.qss", "ui/resources/icons/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

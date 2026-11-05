@@ -1,0 +1,26 @@
+name: Python checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install project
+        run: python -m pip install -e ".[dev]"
+      - name: Check formatting and imports
+        run: python -m ruff check .
+      - name: Run tests
+        shell: pwsh
+        run: |
+          python -m pytest -q
+          exit $LASTEXITCODE

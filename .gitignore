@@ -1,0 +1,40 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
+*.log
+*.panelbom.json
+data/private/
+# Company drawings, backups, secrets and packaged executables (any letter case)
+*.[dD][wW][gG]
+*.[dD][xX][fF]
+*.[bB][aA][kK]
+*.[kK][eE][yY]
+*.[eE][xX][eE]
+# Only synthetic DXF fixtures belong in this directory
+!/tests/fixtures/dxf/*.[dD][xX][fF]
+Thumbs.db
+.DS_Store
+
+# Local AI instructions, skills and audit records
+AGENTS.md
+AGENTS.override.md
+SKILL.md
+skills/
+.agents/
+.codex/
+audits/
+auditlogs/
+audit_logs/
+audit-logs/
