@@ -8,9 +8,78 @@ QMainWindow {
     background-color: #f3f6f8;
 }
 
-QLabel#welcome {
+QLabel#reviewTitle {
     font-size: 22px;
-    padding: 24px;
+    font-weight: 600;
+    padding: 4px 0;
+}
+
+QLabel#reviewSummary {
+    color: #355463;
+    font-weight: 600;
+}
+
+QLabel#reviewMessage {
+    min-height: 22px;
+    padding: 4px 8px;
+}
+
+QLabel#reviewMessage[state="error"] {
+    color: #b42318;
+    background-color: #fef3f2;
+}
+
+QLabel#reviewMessage[state="ok"] {
+    color: #067647;
+    background-color: #ecfdf3;
+}
+
+QTableView#reviewTable {
+    background-color: #ffffff;
+    alternate-background-color: #f8fbfc;
+    gridline-color: #dce5ea;
+    selection-background-color: #d7ebf5;
+    selection-color: #193845;
+    border: 1px solid #dce5ea;
+}
+
+QHeaderView::section {
+    background-color: #eaf2f6;
+    border: 0;
+    border-right: 1px solid #dce5ea;
+    border-bottom: 1px solid #dce5ea;
+    padding: 6px;
+    font-weight: 600;
+}
+
+QGroupBox {
+    border: 1px solid #dce5ea;
+    border-radius: 4px;
+    margin-top: 10px;
+    padding-top: 10px;
+    background-color: #ffffff;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 4px;
+}
+
+QPushButton {
+    padding: 6px 14px;
+    border: 1px solid #b9cbd4;
+    border-radius: 4px;
+    background-color: #ffffff;
+}
+
+QPushButton:hover {
+    background-color: #eef6fa;
+}
+
+QPushButton#confirmButton {
+    border-color: #0b6bcb;
+    color: #0b4f95;
 }
 
 QStatusBar {

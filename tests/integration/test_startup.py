@@ -18,7 +18,7 @@ def test_startup_shows_window_and_exits(entry_point, tmp_path):
         from importlib.metadata import distribution
 
         from PySide6.QtCore import QTimer
-        from PySide6.QtWidgets import QApplication, QLabel, QMainWindow
+        from PySide6.QtWidgets import QApplication, QMainWindow
 
         original_exec = QApplication.exec
         observations = {}
@@ -36,9 +36,10 @@ def test_startup_shows_window_and_exits(entry_point, tmp_path):
                         window = windows[0]
                         observations['title'] = window.windowTitle()
                         label = window.centralWidget()
-                        observations['welcome'] = (
-                            label.text() if isinstance(label, QLabel) else ''
-                        )
+                        observations['central'] = type(label).__name__
+                        observations['page_name'] = label.objectName()
+                        observations['table_name'] = label.table.objectName()
+                        observations['summary'] = label.summary_label.text()
                         observations['closed'] = window.close()
                     else:
                         application.exit(1)
@@ -68,8 +69,11 @@ def test_startup_shows_window_and_exits(entry_point, tmp_path):
         assert observations['count'] == 1, observations
         assert observations['name'] == observations['title'] == 'PanelBOM'
         assert observations['version'] == distribution('panelbom').version
-        assert 'QLabel#welcome' in observations['style'], observations
-        assert 'PanelBOM' in observations['welcome'], observations
+        assert observations['central'] == 'ReviewPage', observations
+        assert observations['page_name'] == 'reviewPage', observations
+        assert observations['table_name'] == 'reviewTable', observations
+        assert 'Tổng: 0' in observations['summary'], observations
+        assert 'QTableView#reviewTable' in observations['style'], observations
         assert observations['closed'] is True, observations
         """
     )
