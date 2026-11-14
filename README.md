@@ -91,7 +91,7 @@ Chỉ dùng DXF tổng hợp tự tạo trong `tests/fixtures/dxf/`. Bản vẽ 
 
 ## Trạng thái
 
-Repository đã có cấu trúc package, môi trường phát triển, cửa sổ khởi động PySide6, mô hình dữ liệu core và trang rà soát ứng viên tối thiểu. Các chức năng lập BOM và xuất Excel còn cần triển khai.
+Repository đã có cấu trúc package, môi trường phát triển, cửa sổ khởi động PySide6, mô hình dữ liệu core, trang rà soát ứng viên tối thiểu và bộ lập BOM trong core. Chức năng xuất Excel còn cần triển khai.
 
 Bộ đọc core hiện trích nguồn INSERT/ATTRIB, TEXT và MTEXT cấp cao nhất trong Modelspace, có kiểm kê và cảnh báo giới hạn. Có thể chạy kiểm kê bộ mẫu bằng lệnh sau; chưa tích hợp chức năng này vào giao diện.
 
@@ -111,7 +111,9 @@ Kết quả `selection` có 5 nguồn INSERT trong tổng 13 nguồn toàn file.
 
 Kết quả nhập có trạng thái `support`: `no_known_blockers` hoặc `blocked`, kèm phạm vi đọc và hướng xử lý vấn đề. Core có `require_no_blockers()` để các bước sau kiểm tra điều kiện nhập; cảnh báo vẫn được giữ qua bước lọc vùng. Đây chưa phải xác nhận thiết bị/BOM. Chi tiết tại `docs/design/import-support.md`.
 
-Trang rà soát tối thiểu nhận `DeviceCandidate`, hiển thị bảng và nguồn CAD, cho sửa thông tin/số lượng, xác nhận hoặc loại trừ có căn cứ. Mục đã xác nhận được đưa về `PENDING` trước khi sửa lại. Chưa có lập BOM, xuất Excel, lưu JSON hoặc xem hình học CAD. Chi tiết tại `docs/design/review-ui.md`.
+Trang rà soát tối thiểu nhận `DeviceCandidate`, hiển thị bảng và nguồn CAD, cho sửa thông tin/số lượng, xác nhận hoặc loại trừ có căn cứ. Mục đã xác nhận được đưa về `PENDING` trước khi sửa lại. Chưa có xuất Excel, lưu JSON hoặc xem hình học CAD. Chi tiết tại `docs/design/review-ui.md`.
+
+Core có `build_bom()` gộp các `ConfirmedDevice` theo đúng tủ, mã hàng, thông số, đơn vị và tên, giữ nguồn từng contribution và đánh dấu `is_final=False` khi còn mục `PENDING`. Chưa có nút xuất BOM trên giao diện. Chi tiết tại `docs/design/bom-builder.md`.
 
 ## Các bước tiếp theo
 
