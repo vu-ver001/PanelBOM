@@ -91,7 +91,7 @@ Chỉ dùng DXF tổng hợp tự tạo trong `tests/fixtures/dxf/`. Bản vẽ 
 
 ## Trạng thái
 
-Repository đã có cấu trúc package, môi trường phát triển, cửa sổ khởi động PySide6, mô hình dữ liệu core, trang rà soát ứng viên tối thiểu và bộ lập BOM trong core. Chức năng xuất Excel còn cần triển khai.
+Repository đã có cấu trúc package, môi trường phát triển, cửa sổ khởi động PySide6, mô hình dữ liệu core, trang rà soát ứng viên tối thiểu, bộ lập BOM và bộ xuất Excel trong core. Nút xuất Excel trên giao diện còn cần tích hợp.
 
 Bộ đọc core hiện trích nguồn INSERT/ATTRIB, TEXT và MTEXT cấp cao nhất trong Modelspace, có kiểm kê và cảnh báo giới hạn. Có thể chạy kiểm kê bộ mẫu bằng lệnh sau; chưa tích hợp chức năng này vào giao diện.
 
@@ -111,14 +111,16 @@ Kết quả `selection` có 5 nguồn INSERT trong tổng 13 nguồn toàn file.
 
 Kết quả nhập có trạng thái `support`: `no_known_blockers` hoặc `blocked`, kèm phạm vi đọc và hướng xử lý vấn đề. Core có `require_no_blockers()` để các bước sau kiểm tra điều kiện nhập; cảnh báo vẫn được giữ qua bước lọc vùng. Đây chưa phải xác nhận thiết bị/BOM. Chi tiết tại `docs/design/import-support.md`.
 
-Trang rà soát tối thiểu nhận `DeviceCandidate`, hiển thị bảng và nguồn CAD, cho sửa thông tin/số lượng, xác nhận hoặc loại trừ có căn cứ. Mục đã xác nhận được đưa về `PENDING` trước khi sửa lại. Chưa có xuất Excel, lưu JSON hoặc xem hình học CAD. Chi tiết tại `docs/design/review-ui.md`.
+Trang rà soát tối thiểu nhận `DeviceCandidate`, hiển thị bảng và nguồn CAD, cho sửa thông tin/số lượng, xác nhận hoặc loại trừ có căn cứ. Mục đã xác nhận được đưa về `PENDING` trước khi sửa lại. Chưa có nút xuất Excel trên giao diện, lưu JSON hoặc xem hình học CAD. Chi tiết tại `docs/design/review-ui.md`.
 
 Core có `build_bom()` gộp các `ConfirmedDevice` theo đúng tủ, mã hàng, thông số, đơn vị và tên, giữ nguồn từng contribution và đánh dấu `is_final=False` khi còn mục `PENDING`. Chưa có nút xuất BOM trên giao diện. Chi tiết tại `docs/design/bom-builder.md`.
+
+Core có `export_bom_to_excel()` ghi workbook hai sheet `BOM` và `TruyNguyon`, giữ quantity là ô số, ép text thành chuỗi an toàn trước formula injection, đánh dấu bản nháp và ghi file theo cơ chế tạm rồi thay thế. Chưa có nút xuất trên giao diện. Chi tiết tại `docs/design/excel-export.md`.
 
 ## Các bước tiếp theo
 
 - Khảo sát quy trình bóc tách và xác nhận hồ sơ mẫu.
 - Chốt yêu cầu, dữ liệu đầu vào và tiêu chí đánh giá.
 - Thiết kế giao diện và cấu trúc ứng dụng.
-- Xây dựng luồng đọc DXF, rà soát và xuất Excel.
+- Tích hợp nút xuất Excel vào luồng giao diện.
 - Đánh giá kết quả trên dữ liệu có đối chứng.
