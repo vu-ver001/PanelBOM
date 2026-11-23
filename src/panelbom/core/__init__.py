@@ -25,6 +25,15 @@ from panelbom.core.excel_exporter import (
     ExcelExportResult,
     export_bom_to_excel,
 )
+from panelbom.core.matching import (
+    CatalogMatch,
+    MatchConfidence,
+    MatchResult,
+    MatchStatus,
+    match_candidate,
+    match_candidates,
+    match_query,
+)
 
 __all__ = [
     "BomBuildResult",
@@ -37,15 +46,22 @@ __all__ = [
     "CatalogFileNotFoundError",
     "CatalogFormatError",
     "CatalogItem",
+    "CatalogMatch",
     "CatalogRowError",
     "ExcelExportError",
     "ExcelExportResult",
     "IgnoredSource",
     "KNOWN_ATTRIBUTE_TAGS",
+    "MatchConfidence",
+    "MatchResult",
+    "MatchStatus",
     "build_bom",
     "export_bom_to_excel",
     "extract_candidates",
     "load_catalog",
     "load_catalog_from_csv",
     "load_catalog_from_excel",
+    "match_candidate",
+    "match_candidates",
+    "match_query",
 ]
