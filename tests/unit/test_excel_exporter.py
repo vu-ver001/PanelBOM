@@ -8,6 +8,12 @@ from openpyxl import load_workbook
 from openpyxl.workbook.workbook import Workbook
 
 from panelbom.core.bom_builder import build_bom
+from panelbom.core.conflict_checker import (
+    ConflictFinding,
+    ConflictKind,
+    ConflictReport,
+    ConflictSeverity,
+)
 from panelbom.core.excel_exporter import (
     ExcelExportError,
     ExcelExportResult,
@@ -482,6 +488,114 @@ def test_workbook_reopens_without_openpyxl_structure_warnings(tmp_path):
 
     assert caught == []
     assert workbook.sheetnames == ["BOM", "TruyNguyon"]
+
+
+def _conflicting_bom():
+    return build_bom(
+        [
+            make_confirmed(
+                "A1", tag="Q1", product_code="DEMO-MCB-16", specification="1P 16A"
+            ),
+            make_confirmed(
+                "A2", tag="Q2", product_code="DEMO-MCB-16", specification="2P 20A"
+            ),
+        ]
+    )
+
+
+def _blocking_report():
+    return ConflictReport(
+        findings=(
+            ConflictFinding(
+                kind=ConflictKind.DUPLICATE_TAG,
+                severity=ConflictSeverity.BLOCKER,
+                panel_id="A",
+                message="Trùng TAG Q1 trong tủ A",
+                candidate_ids=("A:A1",),
+                handles=("A1",),
+                tag="Q1",
+            ),
+        ),
+        reconciliations=(),
+        pending_count=0,
+        confirmed_count=2,
+        excluded_count=0,
+    )
+
+
+def _clean_report():
+    return ConflictReport(
+        findings=(),
+        reconciliations=(),
+        pending_count=0,
+        confirmed_count=2,
+        excluded_count=0,
+    )
+
+
+def test_require_final_blocks_when_bom_has_conflicts_without_creating_file(tmp_path):
+    bom = _conflicting_bom()
+    assert bom.conflicts
+    path = tmp_path / "blocked-bom.xlsx"
+
+    with pytest.raises(Exception):
+        export_bom_to_excel(bom, path, require_final=True)
+
+    assert not path.exists()
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_require_final_blocks_when_conflict_report_has_blocker_without_creating_file(
+    tmp_path,
+):
+    bom = build_bom([make_confirmed()])
+    assert bom.is_final
+    path = tmp_path / "blocked-report.xlsx"
+
+    with pytest.raises(Exception):
+        export_bom_to_excel(bom, path, require_final=True, conflict_report=_blocking_report())
+
+    assert not path.exists()
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_require_final_blocks_when_conflict_report_has_pending_without_creating_file(
+    tmp_path,
+):
+    bom = build_bom([make_confirmed(), make_pending()])
+    assert bom.is_final is False
+    path = tmp_path / "blocked-pending.xlsx"
+
+    with pytest.raises(Exception):
+        export_bom_to_excel(bom, path, require_final=True, conflict_report=_clean_report())
+
+    assert not path.exists()
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_require_final_allows_clean_bom_and_clean_report(tmp_path):
+    bom = build_bom([make_confirmed()])
+    assert bom.is_final
+    path = tmp_path / "allowed.xlsx"
+
+    result = export_bom_to_excel(
+        bom, path, require_final=True, conflict_report=_clean_report()
+    )
+
+    assert result.is_final is True
+    assert path.exists()
+    assert result.lines_exported == 1
+
+
+def test_require_final_allows_clean_bom_without_report(tmp_path):
+    bom = build_bom([make_confirmed()])
+    assert bom.is_final
+    path = tmp_path / "allowed-no-report.xlsx"
+
+    result = export_bom_to_excel(bom, path, require_final=True)
+
+    assert result.is_final is True
+    assert path.exists()
 
 
 def test_core_package_exports_excel_api():

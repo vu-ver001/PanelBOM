@@ -286,13 +286,22 @@ _HEADER_LOOKUP = {
 }
 
 
-def _normalize_unit(value: str) -> str:
+def normalize_unit(value: str) -> str:
+    """Chuẩn hóa đơn vị về mã base_unit thống nhất (PCS, SET, M, ...).
+
+    Tái chọn lại bảng quy đổi đơn vị có sẵn trong catalog; không sao chép
+    bảng này sang module khác.
+    """
     if not isinstance(value, str):
         raise TypeError("base_unit must be text")
     key = _match_key(value)
     if not key:
         return "PCS"
     return _UNIT_ALIASES.get(key, key.upper())
+
+
+# Giữ tên private để các đoạn mã nội bộ đã gọi _normalize_unit vẫn hoạt động.
+_normalize_unit = normalize_unit
 
 
 def _parse_aliases(value: str) -> tuple[str, ...]:
@@ -342,7 +351,7 @@ class CatalogItem:
         object.__setattr__(
             self, "specification", _require_text(self.specification, "specification")
         )
-        object.__setattr__(self, "base_unit", _normalize_unit(self.base_unit))
+        object.__setattr__(self, "base_unit", normalize_unit(self.base_unit))
         object.__setattr__(self, "category", _require_text(self.category, "category"))
         if isinstance(self.aliases, str):
             raise TypeError("aliases must be a collection of text, not a single string")
@@ -664,4 +673,5 @@ __all__ = [
     "load_catalog",
     "load_catalog_from_csv",
     "load_catalog_from_excel",
+    "normalize_unit",
 ]

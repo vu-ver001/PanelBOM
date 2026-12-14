@@ -12,6 +12,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.worksheet import Worksheet
 
 from panelbom.core.bom_builder import BomBuildResult, BomLine
+from panelbom.core.conflict_checker import ConflictBlockingError, ConflictReport
 from panelbom.core.models import DrawingRevision
 
 BOM_SHEET = "BOM"
@@ -284,17 +285,24 @@ def export_bom_to_excel(
     output_path: str | Path,
     drawing_info: DrawingRevision | None = None,
     require_final: bool = False,
+    conflict_report: ConflictReport | None = None,
 ) -> ExcelExportResult:
     """Write a BOM workbook atomically and return its export summary.
 
     Text values from CAD and reviewers are always written as explicit string
     cells, preventing Excel from executing formula-like content. A draft BOM
     remains exportable unless ``require_final`` is true.
+
+    When ``require_final`` is true, the export is rejected before any file is
+    created if the BOM still has pending items, if ``bom.conflicts`` is
+    non-empty, or if ``conflict_report`` is provided and cannot finalize.
     """
     if not isinstance(bom, BomBuildResult):
         raise TypeError("bom must be a BomBuildResult")
     if not isinstance(require_final, bool):
         raise TypeError("require_final must be a boolean")
+    if conflict_report is not None and not isinstance(conflict_report, ConflictReport):
+        raise TypeError("conflict_report must be a ConflictReport or None")
     if drawing_info is not None and not isinstance(drawing_info, DrawingRevision):
         raise TypeError("drawing_info must be a DrawingRevision or None")
 
@@ -302,6 +310,21 @@ def export_bom_to_excel(
     if require_final and not bom.is_final:
         raise ValueError(
             "Cannot export a final workbook while the BOM still has pending items"
+        )
+    if require_final and bom.conflicts:
+        raise ConflictBlockingError(
+            "Không thể xuất BOM xác nhận vì còn mâu thuẫn trong BOM: "
+            + "; ".join(bom.conflicts),
+            report=conflict_report,
+        )
+    if (
+        require_final
+        and conflict_report is not None
+        and not conflict_report.can_finalize
+    ):
+        raise ConflictBlockingError(
+            "Không thể xuất BOM xác nhận vì báo cáo mâu thuẫn chưa đủ điều kiện chốt",
+            report=conflict_report,
         )
 
     workbook = _build_workbook(bom, drawing_info)

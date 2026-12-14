@@ -19,6 +19,18 @@ from panelbom.core.catalog_io import (
     load_catalog,
     load_catalog_from_csv,
     load_catalog_from_excel,
+    normalize_unit,
+)
+from panelbom.core.conflict_checker import (
+    ComparisonReconciliationRow,
+    ConflictBlockingError,
+    ConflictFinding,
+    ConflictKind,
+    ConflictReport,
+    ConflictSeverity,
+    ReconciliationStatus,
+    build_verified_bom,
+    check_conflicts,
 )
 from panelbom.core.excel_exporter import (
     ExcelExportError,
@@ -48,6 +60,12 @@ __all__ = [
     "CatalogItem",
     "CatalogMatch",
     "CatalogRowError",
+    "ConflictBlockingError",
+    "ConflictFinding",
+    "ConflictKind",
+    "ConflictReport",
+    "ConflictSeverity",
+    "ComparisonReconciliationRow",
     "ExcelExportError",
     "ExcelExportResult",
     "IgnoredSource",
@@ -55,7 +73,10 @@ __all__ = [
     "MatchConfidence",
     "MatchResult",
     "MatchStatus",
+    "ReconciliationStatus",
     "build_bom",
+    "build_verified_bom",
+    "check_conflicts",
     "export_bom_to_excel",
     "extract_candidates",
     "load_catalog",
@@ -64,4 +85,5 @@ __all__ = [
     "match_candidate",
     "match_candidates",
     "match_query",
+    "normalize_unit",
 ]
