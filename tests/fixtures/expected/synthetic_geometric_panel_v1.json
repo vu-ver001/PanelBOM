@@ -1,0 +1,103 @@
+{
+  "fixture_version": 1,
+  "drawing": "synthetic_geometric_panel_v1.dxf",
+  "provenance": "Artificial data authored for PanelBOM C3.4; no company source files, no customer names, no phone numbers.",
+  "dxf_version": "AC1032",
+  "modelspace_counts": {"INSERT": 12, "TEXT": 11, "MTEXT": 2},
+  "block_definitions": [
+    "DEN PHA DO", "DEN PHA VANG", "DEN PHA XANH", "FUSE-FRONT-TAIWAN", "MS722",
+    "BAN LE HL 012 B", "HL011-D", "PHIP-KEP-4PHASE-SIDE", "*U10", "A$C123456",
+    "XYZ_UNKNOWN_BLOCK", "DEMO_DEVICE"
+  ],
+  "sources": [
+    {"entity_type": "INSERT", "layer": "PANEL_PRIMARY", "position": [10, 60, 0], "block_name": "DEN PHA DO", "kind": "geometric_device_block"},
+    {"entity_type": "INSERT", "layer": "PANEL_PRIMARY", "position": [32, 60, 0], "block_name": "DEN PHA VANG", "kind": "geometric_device_block"},
+    {"entity_type": "INSERT", "layer": "PANEL_PRIMARY", "position": [54, 60, 0], "block_name": "DEN PHA XANH", "kind": "geometric_device_block"},
+    {"entity_type": "INSERT", "layer": "PANEL_PRIMARY", "position": [76, 60, 0], "block_name": "FUSE-FRONT-TAIWAN", "kind": "geometric_device_block"},
+    {"entity_type": "INSERT", "layer": "PANEL_PRIMARY", "position": [98, 60, 0], "block_name": "MS722", "kind": "geometric_device_block"},
+    {"entity_type": "INSERT", "layer": "PANEL_PRIMARY", "position": [10, 30, 0], "block_name": "BAN LE HL 012 B", "kind": "geometric_device_block"},
+    {"entity_type": "INSERT", "layer": "PANEL_PRIMARY", "position": [34, 30, 0], "block_name": "HL011-D", "kind": "geometric_device_block"},
+    {"entity_type": "INSERT", "layer": "PANEL_PRIMARY", "position": [58, 30, 0], "block_name": "PHIP-KEP-4PHASE-SIDE", "kind": "geometric_device_block"},
+    {"entity_type": "INSERT", "layer": "PANEL_PRIMARY", "position": [82, 30, 0], "block_name": "*U10", "kind": "anonymous_block"},
+    {"entity_type": "INSERT", "layer": "PANEL_PRIMARY", "position": [106, 30, 0], "block_name": "A$C123456", "kind": "anonymous_block"},
+    {"entity_type": "INSERT", "layer": "PANEL_PRIMARY", "position": [10, 10, 0], "block_name": "XYZ_UNKNOWN_BLOCK", "kind": "strange_block"},
+    {"entity_type": "INSERT", "layer": "PANEL_PRIMARY", "position": [130, 60, 0], "block_name": "DEMO_DEVICE", "kind": "full_attribute_insert"},
+    {"entity_type": "TEXT", "layer": "PANEL_NOTES", "position": [10, 95, 0], "raw_text": "TỦ MẪU A - MCCB MCB công tơ", "kind": "cabinet_title_noise"},
+    {"entity_type": "TEXT", "layer": "PANEL_NOTES", "position": [10, 115, 0], "raw_text": "TỦ TỔNG 1000A - 5 LỘ RA 3x250A", "kind": "cabinet_title_noise"},
+    {"entity_type": "TEXT", "layer": "PANEL_NOTES", "position": [10, 135, 0], "raw_text": "SƠ ĐỒ NGUYÊN LÝ", "kind": "diagram_title"},
+    {"entity_type": "TEXT", "layer": "PANEL_NOTES", "position": [10, 155, 0], "raw_text": "GHI CHÚ: SL: 02 tủ, TỈ LỆ: 1:50", "kind": "admin_note"},
+    {"entity_type": "TEXT", "layer": "PANEL_NOTES", "position": [100, 135, 0], "raw_text": "Q1", "kind": "unit_symbol"},
+    {"entity_type": "TEXT", "layer": "PANEL_NOTES", "position": [120, 135, 0], "raw_text": "kWh", "kind": "unit_symbol"},
+    {"entity_type": "TEXT", "layer": "PANEL_NOTES", "position": [10, 175, 0], "raw_text": "MCCB 3P 250A", "kind": "device_info_text"},
+    {"entity_type": "TEXT", "layer": "PANEL_NOTES", "position": [50, 175, 0], "raw_text": "MCB 1P 16A", "kind": "device_info_text"},
+    {"entity_type": "TEXT", "layer": "PANEL_NOTES", "position": [90, 175, 0], "raw_text": "Contactor 3P 25A 220V", "kind": "device_info_text"},
+    {"entity_type": "TEXT", "layer": "PANEL_NOTES", "position": [130, 175, 0], "raw_text": "ABN/ABS/ABH250c", "kind": "device_info_text"},
+    {"entity_type": "TEXT", "layer": "PANEL_NOTES", "position": [10, 195, 0], "raw_text": "Khởi động từ 22kW", "kind": "device_info_text"},
+    {"entity_type": "MTEXT", "layer": "PANEL_NOTES", "position": [140, 95, 0], "raw_text": "{\\fArial|b1;MẶT BÊN}", "kind": "face_title_noise"},
+    {"entity_type": "MTEXT", "layer": "PANEL_NOTES", "position": [140, 115, 0], "raw_text": "{\\fTimes New Roman|b0|i1;Đèn báo pha %%C22 220V}", "kind": "device_info_text"}
+  ],
+  "regions": [
+    {"id": "whole", "role": "primary", "panel_id": "P1", "layer": null, "bounds": [0, 0, 200, 220], "description": "whole drawing, all layers"}
+  ],
+  "expected_extraction": {
+    "candidate_count": 15,
+    "ignored_by_category": {
+      "description": 5,
+      "symbol_tag": 2,
+      "anonymous_block": 2,
+      "unclassified": 1
+    },
+    "candidate_oracle": [
+      {"block_name": "DEN PHA DO", "name": "Đèn báo pha đỏ", "product_code": "DEMO-LIGHT-RED", "specification": "Ø22 220V", "unit": "cái", "quantity": 1},
+      {"block_name": "DEN PHA VANG", "name": "Đèn báo pha vàng", "product_code": "DEMO-LIGHT-YELLOW", "specification": "Ø22 220V", "unit": "cái", "quantity": 1},
+      {"block_name": "DEN PHA XANH", "name": "Đèn báo pha xanh", "product_code": "DEMO-LIGHT-GREEN", "specification": "Ø22 220V", "unit": "cái", "quantity": 1},
+      {"block_name": "FUSE-FRONT-TAIWAN", "name": "Đế cầu chì", "product_code": "DEMO-FUSE-TW", "specification": "H-type front", "unit": "cái", "quantity": 1},
+      {"block_name": "MS722", "name": "Khóa tủ MS722", "product_code": "DEMO-MS722", "specification": "cam lock", "unit": "cái", "quantity": 1},
+      {"block_name": "BAN LE HL 012 B", "name": "Bản lề HL 012 B", "product_code": "DEMO-HINGE-012", "specification": "HL 012 B", "unit": "cái", "quantity": 1},
+      {"block_name": "HL011-D", "name": "Bản lề HL011-D", "product_code": "DEMO-HINGE-011", "specification": "HL011-D", "unit": "cái", "quantity": 1},
+      {"block_name": "PHIP-KEP-4PHASE-SIDE", "name": "Kẹp phíp thanh cái 4 pha", "product_code": "DEMO-TERM-4P", "specification": "4-phase side", "unit": "cái", "quantity": 1},
+      {"block_name": "DEMO_DEVICE", "name": "MCCB", "product_code": "DEMO-MCCB-100", "specification": "3P 100A", "unit": "cái", "quantity": 1},
+      {"raw_text": "MCCB 3P 250A", "decoded_text": "MCCB 3P 250A", "name": "MCCB", "product_code": "DEMO-MCCB", "specification": "3P 250A", "unit": "cái", "quantity": 1},
+      {"raw_text": "MCB 1P 16A", "decoded_text": "MCB 1P 16A", "name": "MCB", "product_code": "DEMO-MCB", "specification": "1P 16A", "unit": "cái", "quantity": 1},
+      {"raw_text": "Contactor 3P 25A 220V", "decoded_text": "Contactor 3P 25A 220V", "name": "Contactor", "product_code": "DEMO-CONTACTOR", "specification": "3P 25A 220V", "unit": "cái", "quantity": 1},
+      {"raw_text": "{\\fTimes New Roman|b0|i1;Đèn báo pha %%C22 220V}", "decoded_text": "Đèn báo pha Ø22 220V", "name": "Đèn báo pha", "product_code": "DEMO-INDICATOR", "specification": "Ø22 220V", "unit": "cái", "quantity": 1},
+      {"raw_text": "ABN/ABS/ABH250c", "decoded_text": "ABN/ABS/ABH250c", "name": "ABN/ABS/ABH250c", "product_code": "DEMO-ABN250", "specification": "molded-case series", "unit": "cái", "quantity": 1},
+      {"raw_text": "Khởi động từ 22kW", "decoded_text": "Khởi động từ 22kW", "name": "Khởi động từ", "product_code": "DEMO-STARTER", "specification": "22kW", "unit": "cái", "quantity": 1}
+    ],
+    "ignored_oracle": [
+      {"raw_text": "{\\fArial|b1;MẶT BÊN}", "decoded_text": "MẶT BÊN", "category": "description"},
+      {"raw_text": "TỦ MẪU A - MCCB MCB công tơ", "decoded_text": "TỦ MẪU A - MCCB MCB công tơ", "category": "description"},
+      {"raw_text": "TỦ TỔNG 1000A - 5 LỘ RA 3x250A", "decoded_text": "TỦ TỔNG 1000A - 5 LỘ RA 3x250A", "category": "description"},
+      {"raw_text": "SƠ ĐỒ NGUYÊN LÝ", "decoded_text": "SƠ ĐỒ NGUYÊN LÝ", "category": "description"},
+      {"raw_text": "GHI CHÚ: SL: 02 tủ, TỈ LỆ: 1:50", "decoded_text": "GHI CHÚ: SL: 02 tủ, TỈ LỆ: 1:50", "category": "description"},
+      {"raw_text": "Q1", "decoded_text": "Q1", "category": "symbol_tag"},
+      {"raw_text": "kWh", "decoded_text": "kWh", "category": "symbol_tag"},
+      {"block_name": "*U10", "category": "anonymous_block"},
+      {"block_name": "A$C123456", "category": "anonymous_block"},
+      {"block_name": "XYZ_UNKNOWN_BLOCK", "category": "unclassified"}
+    ]
+  },
+  "expected_bom": {
+    "panel_id": "P1",
+    "line_count": 15,
+    "total_quantity": 15,
+    "lines": [
+      {"product_code": "DEMO-ABN250", "name": "ABN/ABS/ABH250c", "specification": "molded-case series", "unit": "cái", "quantity": 1},
+      {"product_code": "DEMO-CONTACTOR", "name": "Contactor", "specification": "3P 25A 220V", "unit": "cái", "quantity": 1},
+      {"product_code": "DEMO-FUSE-TW", "name": "Đế cầu chì", "specification": "H-type front", "unit": "cái", "quantity": 1},
+      {"product_code": "DEMO-HINGE-011", "name": "Bản lề HL011-D", "specification": "HL011-D", "unit": "cái", "quantity": 1},
+      {"product_code": "DEMO-HINGE-012", "name": "Bản lề HL 012 B", "specification": "HL 012 B", "unit": "cái", "quantity": 1},
+      {"product_code": "DEMO-INDICATOR", "name": "Đèn báo pha", "specification": "Ø22 220V", "unit": "cái", "quantity": 1},
+      {"product_code": "DEMO-LIGHT-GREEN", "name": "Đèn báo pha xanh", "specification": "Ø22 220V", "unit": "cái", "quantity": 1},
+      {"product_code": "DEMO-LIGHT-RED", "name": "Đèn báo pha đỏ", "specification": "Ø22 220V", "unit": "cái", "quantity": 1},
+      {"product_code": "DEMO-LIGHT-YELLOW", "name": "Đèn báo pha vàng", "specification": "Ø22 220V", "unit": "cái", "quantity": 1},
+      {"product_code": "DEMO-MCB", "name": "MCB", "specification": "1P 16A", "unit": "cái", "quantity": 1},
+      {"product_code": "DEMO-MCCB", "name": "MCCB", "specification": "3P 250A", "unit": "cái", "quantity": 1},
+      {"product_code": "DEMO-MCCB-100", "name": "MCCB", "specification": "3P 100A", "unit": "cái", "quantity": 1},
+      {"product_code": "DEMO-MS722", "name": "Khóa tủ MS722", "specification": "cam lock", "unit": "cái", "quantity": 1},
+      {"product_code": "DEMO-STARTER", "name": "Khởi động từ", "specification": "22kW", "unit": "cái", "quantity": 1},
+      {"product_code": "DEMO-TERM-4P", "name": "Kẹp phíp thanh cái 4 pha", "specification": "4-phase side", "unit": "cái", "quantity": 1}
+    ]
+  },
+  "notes": "All names and codes are artificial labels for testing only. Handles are assigned by ezdxf and are not part of the oracle; tests compare semantics, counts and decoded text."
+}

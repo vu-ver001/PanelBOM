@@ -4,7 +4,10 @@ from decimal import Decimal
 
 import pytest
 
-from panelbom.core.candidate_extractor import extract_candidates
+from panelbom.core.candidate_extractor import (
+    IgnoredSource,
+    extract_candidates,
+)
 from panelbom.core.models import (
     CadEntityType,
     DeviceDetails,
@@ -15,6 +18,7 @@ from panelbom.core.models import (
     SourceRole,
 )
 from panelbom.core.read_support import ImportBlockedError, ReadIssue
+from panelbom.core.recognition import default_industrial_panel_profile
 from panelbom.core.region_filter import PanelRegion, Rectangle, RegionSelection
 
 DRAWING = DrawingRevision("demo.dxf", "a" * 64)
@@ -223,3 +227,173 @@ def test_panel_id_and_normalized_handle_form_candidate_id():
 
     assert source.handle == "ABC"
     assert candidate.candidate_id == "PANEL-7:ABC"
+
+
+def geometric_insert(handle, block_name, *, attributes=None, layer="DEVICES"):
+    return SourceReference(
+        drawing=DRAWING,
+        handle=handle,
+        entity_type=CadEntityType.INSERT,
+        layer=layer,
+        position=(5, 5, 0),
+        attributes=attribute_set() if attributes is None else attributes,
+        block_name=block_name,
+    )
+
+
+def test_ignored_source_two_arg_call_remains_compatible():
+    source = text_source(handle="B1")
+    ignored = IgnoredSource(source, "free text is not parsed")
+    assert ignored.source is source
+    assert ignored.reason == "free text is not parsed"
+    assert ignored.category == ""
+
+
+def test_ignored_source_category_is_recorded_with_profile():
+    profile = default_industrial_panel_profile()
+    source = text_source(handle="B2", raw_text="TỦ MẪU A - MCCB MCB công tơ")
+    result = extract_candidates(
+        make_selection([source]), profile=profile
+    )
+    assert result.candidates == ()
+    assert len(result.ignored_sources) == 1
+    ignored = result.ignored_sources[0]
+    assert ignored.source is source
+    assert ignored.category == "description"
+    assert "mô tả/tiêu đề" in ignored.reason
+
+
+def test_extract_candidates_with_profile_keeps_known_insert():
+    profile = default_industrial_panel_profile()
+    source = insert_source()
+    result = extract_candidates(make_selection([source]), profile=profile)
+
+    assert len(result.candidates) == 1
+    assert result.ignored_sources == ()
+    assert result.candidates[0].details == DeviceDetails(
+        "MCCB", "DEMO-MCCB-100", "3P 100A", "cái", Decimal("1")
+    )
+
+
+def test_insert_missing_attribute_becomes_device_candidate_with_profile():
+    profile = default_industrial_panel_profile()
+    attributes = tuple(
+        item for item in attribute_set() if item.tag != "UNIT"
+    )
+    source = geometric_insert(handle="C1", block_name="DEN PHA DO", attributes=attributes)
+    result = extract_candidates(make_selection([source]), profile=profile)
+
+    assert len(result.candidates) == 1
+    assert result.ignored_sources == ()
+    candidate = result.candidates[0]
+    assert candidate.candidate_id == "A:C1"
+    assert candidate.status is ReviewStatus.PENDING
+    assert candidate.details == DeviceDetails(
+        "Đèn báo pha đỏ", "DEMO-LIGHT-RED", "Ø22 220V", "cái", Decimal("1")
+    )
+
+
+def test_insert_missing_attribute_without_profile_stays_ignored():
+    attributes = tuple(
+        item for item in attribute_set() if item.tag != "UNIT"
+    )
+    source = geometric_insert(handle="C2", block_name="DEN PHA DO", attributes=attributes)
+    result = extract_candidates(make_selection([source]))
+
+    assert result.candidates == ()
+    assert len(result.ignored_sources) == 1
+    assert result.ignored_sources[0].category == ""
+    assert "UNIT" in result.ignored_sources[0].reason
+
+
+def test_insert_anonymous_block_ignored_with_category():
+    profile = default_industrial_panel_profile()
+    source = geometric_insert(handle="C3", block_name="*U81", attributes=())
+    result = extract_candidates(make_selection([source]), profile=profile)
+
+    assert result.candidates == ()
+    assert len(result.ignored_sources) == 1
+    ignored = result.ignored_sources[0]
+    assert ignored.category == "anonymous_block"
+    assert "không suy diễn" in ignored.reason
+
+
+def test_insert_dollar_c_anonymous_block_ignored_with_category():
+    profile = default_industrial_panel_profile()
+    source = geometric_insert(handle="C4", block_name="A$C3D1611E9", attributes=())
+    result = extract_candidates(make_selection([source]), profile=profile)
+
+    assert result.candidates == ()
+    assert result.ignored_sources[0].category == "anonymous_block"
+
+
+def test_insert_strange_block_ignored_unclassified():
+    profile = default_industrial_panel_profile()
+    source = geometric_insert(handle="C5", block_name="XYZ_UNKNOWN_BLOCK", attributes=())
+    result = extract_candidates(make_selection([source]), profile=profile)
+
+    assert result.candidates == ()
+    assert result.ignored_sources[0].category == "unclassified"
+
+
+def test_text_device_info_becomes_candidate_with_profile():
+    profile = default_industrial_panel_profile()
+    source = text_source(handle="C6", raw_text="MCCB 3P 250A")
+    result = extract_candidates(make_selection([source]), profile=profile)
+
+    assert len(result.candidates) == 1
+    assert result.ignored_sources == ()
+    candidate = result.candidates[0]
+    assert candidate.candidate_id == "A:C6"
+    assert candidate.details == DeviceDetails(
+        "MCCB", "DEMO-MCCB", "3P 250A", "cái", Decimal("1")
+    )
+
+
+def test_text_device_info_from_mtext_with_profile():
+    profile = default_industrial_panel_profile()
+    source = text_source(
+        handle="C7",
+        entity_type=CadEntityType.MTEXT,
+        raw_text=r"{\fTimes New Roman|b0|i1;Đèn báo pha %%C22 220V}",
+    )
+    result = extract_candidates(make_selection([source]), profile=profile)
+
+    assert len(result.candidates) == 1
+    candidate = result.candidates[0]
+    assert candidate.source.raw_text == source.raw_text  # raw text preserved
+    assert candidate.details == DeviceDetails(
+        "Đèn báo pha", "DEMO-INDICATOR", "Ø22 220V", "cái", Decimal("1")
+    )
+
+
+def test_text_symbol_tag_and_description_are_ignored_with_category():
+    profile = default_industrial_panel_profile()
+    symbol = text_source(handle="C8", raw_text="Q1")
+    title = text_source(handle="C9", raw_text="TỦ TỔNG 1000A - 5 LỘ RA 3x250A")
+    result = extract_candidates(
+        make_selection([symbol, title]), profile=profile
+    )
+
+    assert result.candidates == ()
+    categories = {ignored.category for ignored in result.ignored_sources}
+    assert categories == {"symbol_tag", "description"}
+    by_category = {ignored.category: ignored for ignored in result.ignored_sources}
+    assert by_category["description"].source is title
+    assert by_category["symbol_tag"].source is symbol
+
+
+def test_text_leftovers_are_unclassified_without_candidate():
+    profile = default_industrial_panel_profile()
+    source = text_source(handle="CA", raw_text="CỘNG SUẤT TỦ MẪU")
+    result = extract_candidates(make_selection([source]), profile=profile)
+
+    assert result.candidates == ()
+    ignored = result.ignored_sources[0]
+    assert ignored.category == "unclassified"
+    assert ignored.source is source
+
+
+def test_extract_candidates_rejects_invalid_profile():
+    with pytest.raises(TypeError, match="RecognitionProfile"):
+        extract_candidates(make_selection([]), profile="not-a-profile")  # type: ignore[arg-type]
